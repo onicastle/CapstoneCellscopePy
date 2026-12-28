@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CellScope Py</title>
+  <link rel="stylesheet" href="/static/style.css?v={{BUILD}}">
+</head>
+<body>
+  <header>
+    <h1>CellScope</h1>
+    <span id="backend" class="badge">loading…</span>
+  </header>
+  <main>
+    <section class="controls">
+      <label>Mode
+        <select id="mode">
+          <option value="brightfield">Brightfield</option>
+          <option value="darkfield">Darkfield</option>
+          <option value="dpc">DPC</option>
+          <option value="thresholding">Thresholding</option>
+          <option value="convolution">Convolution</option>
+          <option value="fourier">Fourier</option>
+        </select>
+      </label>
+      <label>Image <input type="file" id="fileA" accept="image/*"></label>
+      <label id="rowB">Second image <input type="file" id="fileB" accept="image/*"></label>
+      <fieldset id="thr">
+        <label>Type
+          <select id="thrType">
+            <option value="0">Binary</option><option value="1">Binary inverted</option>
+            <option value="2">Truncate</option><option value="3">To zero</option><option value="4">To zero inverted</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="auto" checked> Automatic (Otsu)</label>
+        <label>Threshold <input type="range" id="thrValue" min="0" max="255" value="127" disabled>
+          <output id="thrOut">127</output></label>
+      </fieldset>
+      <label>Backend
+        <select id="backendSel"><option value="auto">Auto (WebGPU → WASM)</option><option value="wasm">WASM only</option></select>
+      </label>
+      <button id="process">Process</button>
+      <label><input type="checkbox" id="compare"> Compare with Python reference</label>
+      <p id="status"></p>
+      <details id="debug"><summary>Debug log</summary><pre id="debugLog"></pre></details>
+    </section>
+    <section class="view">
+      <div id="inputs"></div>
+      <canvas id="out"></canvas>
+      <a id="download" download="cellscope.png" hidden>Download result</a>
+    </section>
+  </main>
+  <script>window.__BUILD__ = "{{BUILD}}";</script>
+  <script type="module" src="/static/js/app.js?v={{BUILD}}"></script>
+</body>
+</html>
